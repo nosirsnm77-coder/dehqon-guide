@@ -1,3 +1,40 @@
+/* ===== SELF-HOSTED FONTS ===== */
+@font-face {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('fonts/NotoSans-Light.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/NotoSans-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/NotoSans-SemiBold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/NotoSans-Bold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('fonts/NotoSans-ExtraBold.ttf') format('truetype');
+}
+
 :root {
     --green-dark: #1a5c2e;
     --green-main: #2d8a4e;
@@ -149,6 +186,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 0 2rem;
+    position: relative;
 }
 .lang-logo {
     color: var(--white);
@@ -551,12 +589,36 @@ footer .copy {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-    .hero { min-height: 80vh; }
-    .hero h1 { font-size: 1.8rem; }
-    .months-grid { grid-template-columns: 1fr; }
+    .hero { min-height: 75vh; }
+    .hero-content { padding: 1.25rem; }
+    .hero-icon { font-size: 3.5rem; margin-bottom: 0.5rem; }
+    .hero-icon svg { width: 60px; height: 60px; }
+    .hero h1 { font-size: 1.7rem; line-height: 1.25; }
+    .hero .subtitle { font-size: 1rem; margin-bottom: 1.25rem; }
+    .hero .scroll-btn { padding: 13px 28px; font-size: 0.95rem; }
+    .container { padding: 0 1rem; }
+    .months-grid { grid-template-columns: 1fr; gap: 16px; }
     .season-nav a { padding: 10px 10px; font-size: 0.8rem; }
-    .lang-bar-inner { flex-direction: column; gap: 8px; }
-    .season-section { padding: 60px 0 40px; }
+    .lang-bar { padding: 8px 0; }
+    .lang-bar-inner { padding: 0 1rem; }
+    .lang-logo { font-size: 1rem; }
+    .season-section { padding: 50px 0 30px; }
+    .season-header { margin-bottom: 30px; }
+    .season-header h2 { font-size: 1.6rem; }
+    .season-header p { font-size: 0.95rem; }
+    .season-icon svg, .crop-icon svg { width: 44px; height: 44px; }
+    .crop-section { padding: 50px 0 30px; }
+    .crop-header { margin-bottom: 28px; }
+    .crop-header h2 { font-size: 1.55rem; }
+    .month-card-header { padding: 16px 18px; font-size: 1.05rem; }
+    .month-card-body { padding: 18px; }
+    .crop-card-body { padding: 18px; }
+    .info-section, .tree-section, .tips-section, .quotes-section { padding: 50px 0; }
+    .info-section h2 { font-size: 1.55rem; margin-bottom: 28px; }
+    .fert-card, .tip-card, .quote-card { padding: 22px 20px; }
+    footer { padding: 30px 1rem; }
+    footer h3 { font-size: 1.15rem; }
+    .back-to-top { bottom: 18px; right: 18px; width: 44px; height: 44px; font-size: 1.1rem; }
 }
 
 /* ===== SCROLL ANIMATIONS ===== */
@@ -778,14 +840,48 @@ a:focus-visible {
     .lang-bar-inner {
         flex-direction: row;
     }
+    .season-nav {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .season-nav::-webkit-scrollbar { display: none; }
     .season-nav-inner {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        padding: 0 4px;
     }
     .season-nav a {
         flex: 0 0 auto;
-        padding: 8px 10px;
-        font-size: 0.78rem;
+        padding: 10px 12px;
+        font-size: 0.82rem;
     }
+}
+
+/* ===== SMALL PHONES (≤480px) ===== */
+@media (max-width: 480px) {
+    .hero { min-height: 70vh; }
+    .hero h1 { font-size: 1.4rem; }
+    .hero .subtitle { font-size: 0.92rem; }
+    .hero .scroll-btn { padding: 11px 22px; font-size: 0.88rem; }
+    .hero-icon svg { width: 50px; height: 50px; }
+    .container { padding: 0 0.75rem; }
+    .lang-logo { font-size: 0.9rem; }
+    .lang-logo span { display: inline; }
+    .lang-btn { padding: 5px 12px; font-size: 0.8rem; }
+    .season-header h2 { font-size: 1.4rem; }
+    .crop-header h2 { font-size: 1.35rem; }
+    .info-section h2 { font-size: 1.35rem; }
+    .month-card-header { padding: 14px 16px; font-size: 1rem; }
+    .month-card-body, .crop-card-body { padding: 16px; }
+    .task-list li { font-size: 0.9rem; }
+    .dosage-row { grid-template-columns: 1fr 1fr; font-size: 0.78rem; padding: 7px 10px; }
+    .dosage-row.header { font-size: 0.72rem; }
+    .meta-tag { font-size: 0.78rem; padding: 3px 10px; }
+    .quote-card { padding: 24px 18px 20px; }
+    .fert-card h3, .tip-card h3 { font-size: 1rem; }
+    .mega-divider { padding: 50px 1rem 10px; }
+    .mega-divider h1 { font-size: 1.5rem; }
+    .mega-divider p { font-size: 0.95rem; }
+    .back-to-top { bottom: 14px; right: 14px; width: 40px; height: 40px; }
 }
 
 /* ===== TABLET BREAKPOINT ===== */
@@ -871,7 +967,18 @@ a:focus-visible {
 .mt-8 { margin-top: 8px; }
 .mt-12 { margin-top: 12px; }
 .mt-0 { margin-top: 0; }
-.mega-icon { font-size: 4rem; margin-bottom: 10px; }
+.mega-icon { font-size: 4rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
+.mega-icon svg { width: 64px; height: 64px; }
+
+/* ===== INLINE SVG ICON SIZING ===== */
+.inline-icon { display: inline-block; vertical-align: middle; width: 1.1em; height: 1.1em; flex-shrink: 0; }
+.hero-icon svg { width: 80px; height: 80px; }
+.season-icon svg, .crop-icon svg { width: 56px; height: 56px; }
+.tip-icon { display: flex; align-items: center; justify-content: center; }
+.tip-icon svg { width: 48px; height: 48px; }
+.quote-avatar svg { width: 32px; height: 32px; }
+.month-card-header svg, .crop-card-header svg, .task-category h4 svg { width: 20px; height: 20px; flex-shrink: 0; }
+.season-nav a svg, .top-nav-link svg, .lang-logo svg { width: 16px; height: 16px; vertical-align: middle; }
 .bg-teal { background: linear-gradient(135deg, #00695c, #26a69a); }
 .bg-red { background: linear-gradient(135deg, #c62828, #ef5350); }
 .bg-pink { background: linear-gradient(135deg, #ad1457, #e91e63); }
